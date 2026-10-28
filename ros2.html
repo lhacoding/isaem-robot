@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#ffffff" name="theme-color"/><title>대건고 고3 ROS2 | 대학 면접 핵심 정리</title><meta content="대건고 고3 ROS2 수업자료 0~6 기반 대학 면접 핵심 정리. 7개 주제, 28개 질문과 기본·쉬운 답변." name="description"/><style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+:root{
+  color-scheme:light;
+  --bg:#f4f5f7; --surface:#fff; --ink:#111827; --ink-2:#374151; --muted:#6b7280; --faint:#9ca3af;
+  --line:#e6e8ec; --line-2:#eef0f3;
+  --accent:#3451d1; --accent-ink:#2638a3; --accent-soft:#eef1ff; --accent-line:#d6ddff;
+  --warm:#faf9f7; --warm-line:#ece8e1; --warm-ink:#6b5d4b;
+  --radius:18px; --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink-2);font-family:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;letter-spacing:-.011em}
+button{font:inherit;touch-action:manipulation}
+button:focus-visible,.lesson:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ── 상단 헤더 ── */
+.site-header{background:#0f172a;color:#fff;position:relative;overflow:hidden}
+.site-header:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 260px at 88% -10%,rgba(99,122,255,.38),transparent 70%),
+  radial-gradient(420px 220px at 8% 120%,rgba(56,189,248,.16),transparent 70%);pointer-events:none}
+.site-header:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(90deg,transparent,#000 60%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);pointer-events:none}
+.head-inner{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:46px 32px 42px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#c7d2fe}
+.eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:#818cf8;box-shadow:0 0 0 4px rgba(129,140,248,.2)}
+.site-title{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.045em;line-height:1.3;color:#fff;margin:0;font-weight:800}
+.head-desc{margin:12px 0 0;font-size:15.5px;color:#cbd5e1;max-width:560px;word-break:keep-all}
+.head-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.head-meta span{font-size:12.5px;font-weight:650;color:#e2e8f0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:5px 12px}
+
+/* ── 레이아웃 ── */
+.layout{max-width:var(--max);margin:0 auto;padding:0 32px}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(244,245,247,.86);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);margin:0 -32px;border-bottom:1px solid var(--line)}
+.nav-wrap{padding:10px 32px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.nav-wrap::-webkit-scrollbar{display:none}
+.nav-button{border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);flex:0 0 auto;display:flex;gap:9px;align-items:center;padding:8px 13px;white-space:nowrap;font-size:14px;font-weight:650;cursor:pointer;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+.nav-button:hover{color:var(--ink);background:rgba(17,24,39,.04)}
+.nav-n{font-size:11px;font-weight:800;color:var(--faint);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.nav-button[aria-selected='true']{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.05);font-weight:780}
+.nav-button[aria-selected='true'] .nav-n{color:var(--accent)}
+.site-main{padding:28px 0 80px;min-width:0}
+
+@media(min-width:980px){
+  .layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:36px;align-items:start}
+  .topbar{position:sticky;top:28px;margin:28px 0 0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
+  .nav-wrap{flex-direction:column;padding:0;gap:3px;overflow:visible}
+  .nav-wrap:before{content:"목차";display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--faint);padding:0 13px 10px}
+  .nav-button{width:100%;padding:10px 13px;font-size:14.5px;position:relative}
+  .nav-button[aria-selected='true']:after{content:"";position:absolute;left:-1px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--accent)}
+}
+
+/* ── 주제 카드 ── */
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 40px -12px rgba(15,23,42,.08);overflow:hidden;animation:rise .35s ease both}
+.lesson[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.lesson{animation:none}html{scroll-behavior:auto}}
+.lesson-header{padding:40px 44px 30px;border-bottom:1px solid var(--line-2);background:linear-gradient(180deg,#fafbff 0%,#fff 100%)}
+.lesson-eyebrow{margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--accent);display:flex;align-items:center;gap:10px}
+.lesson-eyebrow b{font-weight:800;color:var(--faint)}
+.lesson-title{font-size:clamp(23px,2.8vw,30px);color:var(--ink);letter-spacing:-.045em;line-height:1.4;margin:0 0 8px;font-weight:800;word-break:keep-all}
+.lesson-subtitle{font-size:15px;color:var(--muted);margin:0;word-break:keep-all}
+.lesson-body{padding:34px 44px 40px}
+
+/* ── 섹션 제목 공통 ── */
+.concept-area{background:transparent}
+.concept-head,.qa-heading{display:flex;align-items:center;gap:11px}
+.concept-head{margin-bottom:22px}
+.icon-shape{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:14px;font-weight:900}
+.concept-head .icon-shape{background:var(--accent-soft);color:var(--accent)}
+.concept-head h3,.qa-heading h3{margin:0;font-size:19px;letter-spacing:-.035em;line-height:1.4;font-weight:800;color:var(--ink)}
+.concept-inner{padding:0}
+
+.keyline{position:relative;padding:22px 26px;background:linear-gradient(135deg,#f3f5ff 0%,#f8f9ff 60%,#fff 100%);border:1px solid var(--accent-line);border-radius:14px;margin-bottom:34px}
+.keyline-label{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--accent);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.keyline p{font-size:17px;line-height:1.72;color:var(--accent-ink);font-weight:700;margin:0;word-break:keep-all;letter-spacing:-.025em}
+
+.concept{padding:0 0 28px;margin:0 0 28px;border-bottom:1px solid var(--line-2)}
+.concept:last-of-type{border:0;margin-bottom:6px;padding-bottom:0}
+.concept h3{font-size:18px;letter-spacing:-.035em;margin:0 0 12px;color:var(--ink);line-height:1.55;font-weight:780;word-break:keep-all}
+.concept p{font-size:16px;margin:0 0 12px;color:var(--ink-2);word-break:keep-all}
+.concept p:last-child{margin-bottom:0}
+.concept strong{font-weight:750;color:var(--ink);background:linear-gradient(transparent 62%,#e3e8ff 62%);padding:0 1px}
+
+.simple-flow{display:flex;align-items:stretch;justify-content:center;gap:8px;background:#f8f9fb;border-radius:14px;border:1px solid var(--line-2);padding:16px;margin:20px 0;flex-wrap:wrap}
+.simple-flow span{display:flex;justify-content:center;align-items:center;flex-direction:column;min-height:52px;min-width:108px;flex:1 1 105px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-align:center;font-weight:700;font-size:13.5px;line-height:1.5;padding:10px 12px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.simple-flow small{font-size:11px;color:var(--accent);font-weight:700;margin-top:2px;letter-spacing:.02em}
+.simple-flow i{font-size:16px;align-self:center;font-style:normal;color:var(--faint)}
+
+.comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:20px 0}
+.comparison>div,.definition-pair>div{padding:18px;border-radius:12px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.comparison>div:before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),#7c93ff)}
+.comparison strong{font-size:14.5px;color:var(--ink);font-weight:780}
+.comparison span{font-size:13.5px;color:var(--muted);line-height:1.68;word-break:keep-all}
+.definition-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.definition-pair span{font-size:12px;font-weight:750;color:var(--accent);letter-spacing:.02em}
+.definition-pair strong{font-size:17px;color:var(--ink)}
+.definition-pair small{color:var(--muted);font-size:13px}
+
+.did-class{display:flex;gap:14px;align-items:flex-start;background:#f8f9fb;border:1px dashed #d7dbe2;border-radius:12px;padding:18px 20px;margin-top:26px}
+.did-class:before{content:"✓";flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#e7f6ee;color:#1f8a52;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.did-class strong{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:.01em}
+.did-class p{font-size:15px;margin:3px 0 0;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+
+/* ── 면접 질문 ── */
+.qa-wrap{margin-top:40px;padding-top:36px;border-top:1px solid var(--line)}
+.qa-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.qa-heading .icon-shape{background:#111827;color:#fff;font-size:13px}
+.qa-list{display:flex;flex-direction:column;gap:12px}
+.question{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.question:hover{border-color:#d3d7de;box-shadow:0 6px 20px -10px rgba(15,23,42,.18)}
+.question-title{padding:18px 20px;display:flex;gap:13px;align-items:flex-start;font-size:16.5px;font-weight:750;color:var(--ink);line-height:1.6;margin:0;word-break:keep-all;letter-spacing:-.03em}
+.qmark{display:inline-flex;align-items:center;font-variant-numeric:tabular-nums;background:var(--ink);color:#fff;font-size:11px;font-weight:800;letter-spacing:.03em;border-radius:6px;padding:4px 7px;flex:0 0 auto;margin-top:2px;line-height:1.3}
+.answer{margin:0 20px 18px;padding:14px 16px 14px 18px;background:var(--warm);border-radius:10px;border-left:3px solid #c9b99f;display:flex;gap:12px;align-items:flex-start}
+.amark{white-space:nowrap;color:var(--warm-ink);font-size:12px;font-weight:800;flex:0 0 auto;line-height:1.85;letter-spacing:.02em}
+.answer p{margin:0;font-size:15px;color:#3f3a33;line-height:1.85;word-break:keep-all}
+.answers-hidden .answer{display:none}
+.answers-hidden .question-title{padding-bottom:18px}
+.muted-btn{cursor:pointer;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.muted-btn:before{content:"";width:8px;height:8px;border-radius:50%;background:#c4c9d2;transition:background .15s}
+.muted-btn:hover{border-color:#cfd4dc;background:#f9fafb}
+.muted-btn[aria-pressed='true']{background:var(--ink);color:#fff;border-color:var(--ink)}
+.muted-btn[aria-pressed='true']:before{background:#86efac}
+
+/* ── 하단 이동 ── */
+.bottom-actions{padding:20px 44px 24px;border-top:1px solid var(--line-2);background:#fafbfc}
+.pager{display:flex;gap:10px;justify-content:space-between}
+.pager button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 18px;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.pager .next{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pager button:hover:not(:disabled){border-color:#c9ced6}
+.pager .next:hover:not(:disabled){background:#1f2937}
+.pager button:disabled{opacity:.35;cursor:not-allowed}
+
+
+/* 보정: 카드 제목에는 형광펜 효과 제거, '실제 수업에서는' 박스를 2열 그리드로 */
+.comparison strong,.definition-pair strong{background:none;padding:0}
+.did-class{display:grid;grid-template-columns:24px 1fr;column-gap:14px;row-gap:2px}
+.did-class:before{grid-row:1 / 3}
+.did-class strong,.did-class p{grid-column:2}
+
+/* 보정2: 왼쪽 세로선 제거, 핵심 한 문장 라벨을 차분한 텍스트형으로 */
+.answer{border-left:0;border:1px solid var(--warm-line);padding:14px 16px}
+.nav-button[aria-selected='true']:after{display:none}
+.keyline-label{background:none;color:#64748b;padding:0;border-radius:0;font-size:12px;font-weight:700;letter-spacing:.06em;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.keyline-label:after{content:"";flex:0 0 28px;height:1px;background:#cbd5e1}
+.keyline{background:#f7f8fb;border-color:var(--line)}
+.keyline p{color:var(--ink)}
+
+/* 보정3: 면접 질문 영역을 카드 끝까지 채우는 다른 바탕색 띠로 분리 */
+.qa-wrap{margin:44px -44px -40px;padding:36px 44px 40px;background:#f4f2ee;border-top:1px solid var(--warm-line)}
+.qa-heading .icon-shape{background:#5b4f40}
+.question{border-color:#e7e2d9}
+.question:hover{border-color:#d9d2c5}
+.answer{background:#faf8f5}
+
+/* 보정4: 핵심 한 문장 — 따옴표 장식의 인용문 스타일 */
+.keyline{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 28px 24px 74px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.keyline:before{content:"\201C";position:absolute;left:24px;top:14px;font-family:Georgia,'Times New Roman',serif;font-size:64px;line-height:1;color:#d5dae3}
+.keyline-label{display:block;background:none;color:var(--faint);padding:0;margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em}
+.keyline-label:after{content:none}
+.keyline p{font-size:18px;line-height:1.7;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+
+/* 보정5: 라벨·따옴표 없이 은은한 배경의 문장 박스 */
+.keyline{background:#eef2f8;border:1px solid #e1e7f0;box-shadow:none;padding:22px 26px}
+.keyline:before{content:none}
+.keyline p{font-size:17.5px;color:#1e293b}
+
+/* 보정6: 상단 헤더를 밝은 톤으로 */
+.site-header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.site-header:before{background:radial-gradient(520px 220px at 92% -20%,rgba(99,122,255,.10),transparent 70%)}
+.site-header:after{background-image:linear-gradient(rgba(15,23,42,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.035) 1px,transparent 1px)}
+.eyebrow{color:var(--muted)}
+.eyebrow:before{background:var(--accent);box-shadow:0 0 0 4px rgba(52,81,209,.12)}
+.site-title{color:var(--ink)}
+
+/* 보정7: 헤더를 본문과 구분되는 중간 톤 회청색으로 */
+.site-header{background:linear-gradient(120deg,#dde5f3 0%,#e7ecf6 55%,#dfe6f4 100%);border-bottom:1px solid #cdd7e8}
+.site-header:before{background:radial-gradient(520px 240px at 92% -20%,rgba(79,104,214,.18),transparent 70%)}
+.site-header:after{background-image:linear-gradient(rgba(30,41,59,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(30,41,59,.05) 1px,transparent 1px)}
+.eyebrow{color:#475a7a}
+.site-title{color:#1b2a44}
+
+/* 보정8: 처음의 진한 남색보다 한 단계 연한 남색 헤더 (보정6·7 덮어씀) */
+.site-header{background:#24324f;color:#fff;border-bottom:0}
+.site-header:before{background:radial-gradient(600px 260px at 88% -10%,rgba(120,140,255,.32),transparent 70%),radial-gradient(420px 220px at 8% 120%,rgba(56,189,248,.12),transparent 70%)}
+.site-header:after{background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px)}
+.eyebrow{color:#c7d2fe}
+.eyebrow:before{background:#818cf8;box-shadow:0 0 0 4px rgba(129,140,248,.2)}
+.site-title{color:#fff}
+/* ── 모바일 ── */
+@media(max-width:760px){
+ .head-inner{padding:30px 18px 28px}.site-title{font-size:27px}.head-desc{font-size:14px}.head-meta{margin-top:16px}
+ .layout{padding:0 12px}.topbar{margin:0 -12px}.nav-wrap{padding:8px 12px;gap:4px}
+ .nav-button{padding:7px 11px;font-size:13px;gap:6px}
+ .site-main{padding:14px 0 44px}
+ .lesson{border-radius:14px}
+ .lesson-header{padding:26px 20px 22px}.lesson-title{font-size:22px}.lesson-subtitle{font-size:13.5px}
+ .lesson-body{padding:24px 18px 28px}
+ .concept-head h3,.qa-heading h3{font-size:17px}
+ .keyline{padding:16px 18px;margin-bottom:26px}.keyline p{font-size:15px}
+ .concept h3{font-size:17px}.concept p{font-size:15px}
+ .definition-pair{grid-template-columns:1fr}
+ .simple-flow{gap:6px;padding:12px 8px}.simple-flow span{font-size:12.5px;min-width:80px;flex:1 1 80px;padding:8px}.simple-flow i{font-size:14px}
+ .did-class{padding:15px 16px;gap:11px}
+ .qa-wrap{margin-top:30px;padding-top:26px}
+ .question-title{padding:15px 15px;font-size:15.5px;gap:10px}
+ .answer{margin:0 14px 15px;padding:12px 13px;flex-direction:column;gap:4px}.answer p{font-size:14.5px}
+ .muted-btn{font-size:12.5px;padding:7px 12px}
+ .bottom-actions{padding:14px 16px 18px}.pager button{flex:1}
+}
+
+
+/* 보정3 모바일 */
+@media(max-width:760px){.qa-wrap{margin:32px -18px -28px;padding:26px 18px 28px}}
+
+/* 보정4 모바일 */
+@media(max-width:760px){.keyline{padding:18px 18px 18px 54px}.keyline:before{left:16px;top:10px;font-size:50px}.keyline p{font-size:15.5px}}
+
+/* 보정5 모바일 */
+@media(max-width:760px){.keyline{padding:16px 18px}.keyline p{font-size:15.5px}}
+/* ── 인쇄 ── */
+@media print{
+ body{background:#fff!important;font-size:11pt}
+ .site-header{background:#fff!important;color:#111}.site-header:before,.site-header:after{display:none}
+ .site-title{color:#111}.eyebrow,.head-desc,.head-meta span{color:#555}.head-meta span{background:none;border-color:#ccc}
+ .topbar,.bottom-actions,.muted-btn{display:none!important}
+ .layout{display:block;padding:0}.site-main{padding:0}
+ .lesson,.lesson[hidden]{display:block!important;border:0;border-radius:0;box-shadow:none;animation:none;break-before:page}
+ .lesson-header{background:#fff;padding:0 0 12px}.lesson-body{padding:14px 0}
+ .question,.concept{break-inside:avoid}
+ .answer{display:flex!important}
+ .keyline,.keyline-label,.qmark,.comparison>div:before,.did-class:before,.concept strong{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+/* ══ 송도이샘로봇 브랜드 컬러 적용 (색상만 덮어씀) ══
+   인디고 #22156d · 그린 #75b2a0 · 민트 배경 #eff4f0 · 블루그레이 #7ea0c6 */
+:root{
+  --accent:#22156d; --accent-ink:#22156d; --accent-soft:#ecebf6; --accent-line:#d9d6ec;
+  --green:#75b2a0; --green-ink:#3f8270; --mint:#eff4f0; --mint-line:#d7e6de;
+  --bg:#f5f7f6;
+}
+body{background:var(--bg)}
+/* 헤더: 브랜드 인디고 + 로고처럼 오른쪽 사선 민트 패널 */
+.site-header{background:#2a1f78}
+.site-header:before{background:linear-gradient(110deg,transparent 58%,rgba(117,178,160,.16) 58%,rgba(117,178,160,.10) 100%)}
+.site-header:after{background-image:none}
+.eyebrow{color:#b9dccf}
+.eyebrow:before{background:var(--green);box-shadow:0 0 0 4px rgba(117,178,160,.25)}
+.site-title{color:#fff}
+/* 목차 */
+.nav-button[aria-selected='true']{color:var(--accent)}
+.nav-button[aria-selected='true'] .nav-n{color:var(--green-ink)}
+/* 주제 머리 */
+.lesson-header{background:linear-gradient(180deg,#f8fbf9 0%,#fff 100%)}
+.lesson-eyebrow{color:var(--green-ink)}
+.lesson-title{color:var(--accent)}
+/* 개념 영역 */
+.concept-head .icon-shape{background:var(--mint);color:var(--green-ink)}
+.keyline{background:var(--mint);border-color:var(--mint-line)}
+.keyline p{color:var(--accent)}
+.concept strong{background:linear-gradient(transparent 62%,#d6ebe3 62%)}
+.simple-flow{background:#f7faf8;border-color:var(--mint-line)}
+.simple-flow small{color:var(--green-ink)}
+.simple-flow i{color:var(--green)}
+.comparison>div:before{background:linear-gradient(90deg,var(--green),#7ea0c6,var(--accent))}
+.definition-pair span{color:var(--green-ink)}
+.did-class:before{background:#e3f0eb;color:var(--green-ink)}
+/* 면접 질문 영역: 연한 인디고 톤 띠 */
+.qa-wrap{background:#f1f0f8;border-top-color:#e2e0f0}
+.qa-heading .icon-shape{background:var(--accent)}
+.question{border-color:#e3e1f0}
+.question:hover{border-color:#cfcbe6}
+.qmark{background:var(--accent)}
+.answer{background:#f8f8fc;border-color:#e8e6f3}
+.amark{color:var(--green-ink)}
+.answer p{color:#3a3852}
+.muted-btn[aria-pressed='true']{background:var(--accent);border-color:var(--accent)}
+.muted-btn[aria-pressed='true']:before{background:var(--green)}
+/* 하단 이동 */
+.pager .next{background:var(--accent);border-color:var(--accent)}
+.pager .next:hover:not(:disabled){background:#33278f}
+button:focus-visible,.lesson:focus-visible{outline-color:var(--green)}
+.comparison strong,.definition-pair strong{background:none}
+.site-header:before{background:linear-gradient(110deg,transparent 58%,rgba(117,178,160,.24) 58%,rgba(117,178,160,.14) 100%)}
+
+/* 보정: 인디고 채도 낮춤 (로고 인디고 #22156d → 차분한 더스티 인디고) */
+:root{--accent:#3b3866;--accent-ink:#34315a;--accent-soft:#eeeef3;--accent-line:#dcdbe6}
+.site-header{background:#3e3b66}
+.lesson-title,.keyline p,.nav-button[aria-selected='true']{color:#34315a}
+.qa-wrap{background:#f2f2f6;border-top-color:#e4e4ec}
+.question{border-color:#e4e4ec}
+.question:hover{border-color:#d2d1de}
+.answer{background:#f9f9fb;border-color:#eaeaf0}
+.answer p{color:#3d3c4c}
+.pager .next:hover:not(:disabled){background:#4a4778}
+.comparison>div:before{background:linear-gradient(90deg,var(--green),#7ea0c6,#5a5785)}
+
+/* 보정: 채도 중간값 — 쨍하지도 탁하지도 않은 인디고 */
+:root{--accent:#332c6d;--accent-ink:#332c6d}
+.site-header{background:#372f7f}
+.lesson-title,.keyline p,.nav-button[aria-selected='true']{color:#332c6d}
+.pager .next:hover:not(:disabled){background:#473e98}
+.comparison>div:before{background:linear-gradient(90deg,var(--green),#7ea0c6,#372f7f)}
+
+/* 보정: 탐구보고서 워크북(tamgu) 페이지의 네이비 적용 — #192238 / #24314d */
+:root{--accent:#24314d;--accent-ink:#192238;--accent-soft:#eef0f4;--accent-line:#dcdfe7}
+.site-header{background:#192238}
+.site-header:before{background:linear-gradient(110deg,transparent 58%,rgba(117,178,160,.20) 58%,rgba(117,178,160,.12) 100%)}
+.lesson-title,.keyline p,.nav-button[aria-selected='true']{color:#192238}
+.qa-wrap{background:#f2f3f6;border-top-color:#e3e5eb}
+.question{border-color:#e3e5eb}.question:hover{border-color:#cfd3dc}
+.answer{background:#f8f9fb;border-color:#e8eaef}
+.pager .next:hover:not(:disabled){background:#33415f}
+.comparison>div:before{background:linear-gradient(90deg,var(--green),#7ea0c6,#24314d)}
+
+/* 난이도별 면접 답변: 기존 디자인 유지, 쉬운 답변만 은은하게 구분 */
+.question > .answer:not(.simple-answer){margin-bottom:9px}
+.question > .simple-answer{background:#f1f7f4;border:1px solid #dce9e2;margin-top:0}
+.question > .simple-answer .amark{color:#367561}
+.question > .simple-answer p{color:#2f463d}
+@media(max-width:760px){
+  .question > .answer:not(.simple-answer){margin-bottom:8px}
+  .question > .simple-answer{margin-top:0}
+}
+@media print{.question > .simple-answer{display:flex!important}}
+
+/* 0~6번 실제 수업자료와 28개 질문을 반영한 추가 보정 */
+.answer .amark{min-width:54px}
+.question-title span:last-child{flex:1;min-width:0}
+.answer p{flex:1;min-width:0}
+.lesson-subtitle{word-break:keep-all}
+.simple-flow span{overflow-wrap:anywhere}
+@media(max-width:760px){.answer .amark{min-width:0}.question-title{align-items:flex-start}.simple-flow{padding:10px 8px}}
+@media print{.answer .amark{min-width:54px}}
+
+/* 최종 페이지: 개념 설명 없이 실제 경험을 묻는 질문부터 표시 */
+.lesson-interview .lesson-body{padding-top:0}
+.lesson-interview .qa-wrap{margin:0 -44px -40px;border-top:0;padding-top:32px}
+.lesson-interview .qa-list{gap:14px}
+@media(max-width:760px){
+  .lesson-interview .lesson-body{padding-top:0}
+  .lesson-interview .qa-wrap{margin:0 -18px -28px;padding-top:26px}
+}
+@media print{
+  .lesson-interview .lesson-body{padding-top:0}
+  .lesson-interview .qa-wrap{margin:0;padding:20px 0 0}
+}
+</style></head><body>
+<header class="site-header"><div class="head-inner"><p class="eyebrow">대건고 고3 · 대학 면접 대비</p><h1 class="site-title">ROS2 로봇 수업 핵심 정리</h1></div></header>
+<div class="layout"><nav aria-label="학습 주제 메뉴" class="topbar"><div aria-label="면접 복습 주제" class="nav-wrap" role="tablist"><button aria-controls="lesson-1" aria-selected="true" class="nav-button" data-target="lesson-1" id="tab-1" role="tab" tabindex="0" type="button"><span class="nav-n">01</span>ROS2 이해</button><button aria-controls="lesson-2" aria-selected="false" class="nav-button" data-target="lesson-2" id="tab-2" role="tab" tabindex="-1" type="button"><span class="nav-n">02</span>노드와 통신</button><button aria-controls="lesson-3" aria-selected="false" class="nav-button" data-target="lesson-3" id="tab-3" role="tab" tabindex="-1" type="button"><span class="nav-n">03</span>로봇 이동 제어</button><button aria-controls="lesson-4" aria-selected="false" class="nav-button" data-target="lesson-4" id="tab-4" role="tab" tabindex="-1" type="button"><span class="nav-n">04</span>센서와 위치</button><button aria-controls="lesson-5" aria-selected="false" class="nav-button" data-target="lesson-5" id="tab-5" role="tab" tabindex="-1" type="button"><span class="nav-n">05</span>LiDAR와 인식</button><button aria-controls="lesson-6" aria-selected="false" class="nav-button" data-target="lesson-6" id="tab-6" role="tab" tabindex="-1" type="button"><span class="nav-n">06</span>모델링·시각화</button><button aria-controls="lesson-7" aria-selected="false" class="nav-button" data-target="lesson-7" id="tab-7" role="tab" tabindex="-1" type="button"><span class="nav-n">07</span>실습 설명 연습</button></div></nav><main class="site-main" id="main-content"><article aria-labelledby="tab-1" class="lesson" id="lesson-1" role="tabpanel" tabindex="0">
+<div class="lesson-header"><p class="lesson-eyebrow">TOPIC 01 <b>/ 07</b></p><h2 class="lesson-title">ROS2는 무엇이며, 왜 사용할까?</h2><p class="lesson-subtitle">로봇의 여러 기능을 하나의 시스템으로 연결하는 방법</p></div>
+<div class="lesson-body"><section aria-label="핵심 개념 정리" class="concept-area"><div class="concept-head"><span aria-hidden="true" class="icon-shape">✦</span><h3>핵심 개념 정리</h3></div><div class="concept-inner"><div class="keyline"><p>ROS2는 로봇의 기능을 나누어 개발하고, 그 기능들이 서로 데이터를 주고받도록 연결하는 개발 환경이다.</p></div><section class="concept"><h3>1. 로봇에는 여러 기능이 필요하다</h3><p>로봇이 움직이려면 모터를 제어해야 하고, 주변 환경을 알아보려면 센서 데이터를 읽어야 합니다. 상황에 따라 위치를 추정하거나 동작 결과를 화면에 표시하기도 합니다.</p><p>로봇이 복잡해질수록 이 모든 기능을 하나의 프로그램에 넣기보다 <strong>기능별로 나누어 개발하고 연결하는 방식</strong>이 유리합니다.</p></section><section class="concept"><h3>2. ROS2의 역할</h3><p><strong>ROS2(Robot Operating System 2)</strong>는 로봇 소프트웨어를 개발하기 위한 라이브러리와 도구, 통신 기능을 제공하는 환경입니다. 이름에 Operating System이 들어가지만 Windows나 Linux를 대체하는 일반적인 운영체제는 아닙니다.</p><div class="simple-flow"><span>센서 정보 수집</span><i>→</i><span>데이터 처리</span><i>→</i><span>모터 제어</span></div><p>이런 기능들을 독립적으로 만들고 서로 연결하여 협력하도록 할 수 있습니다.</p></section><section class="concept"><h3>3. 아두이노 제어와 무엇이 다를까?</h3><p>아두이노나 ESP32만 쓸 때는 센서마다 연결 방식과 데이터 형태가 달라서, 센서를 바꾸면 그 센서에 맞춰 코드를 새로 짜야 하는 경우가 많습니다.</p><p>ROS2에서는 센서 데이터를 <strong>정해진 메시지 형식</strong>으로 바꾸어 주고받습니다. 예를 들어 제조사가 다른 LiDAR라도 거리값을 <strong>LaserScan</strong> 형식으로 보내 주면, 그 데이터를 쓰는 프로그램은 고치지 않고 센서만 바꿀 수 있습니다. 덕분에 <strong>서로 다른 센서와 제어기를 하나의 로봇 시스템으로 묶기</strong>가 쉬워집니다.</p><p>다만 센서 데이터를 ROS2 형식으로 바꿔 주는 드라이버 프로그램은 센서마다 필요합니다. 작은 단독 제어에는 아두이노만으로도 충분하고, 여러 기능을 통합하는 로봇일수록 ROS2의 장점이 커집니다.</p></section><div class="did-class"><strong>실제 수업에서는</strong><p>ROS2가 무엇인지 알아보고, 아두이노 단독 제어 방식과 ROS2에서 여러 프로그램을 연결하는 방식을 비교했습니다.</p></div></div></section><section aria-label="면접 예상 질문" class="qa-wrap"><div class="qa-head"><div class="qa-heading"><span aria-hidden="true" class="icon-shape">Q</span><h3>면접 예상 질문과 답변</h3></div><button aria-label="답변 모두 가리기" aria-pressed="false" class="muted-btn answer-toggle" type="button">답변 가리고 연습하기</button></div><div class="qa-list"><div class="question"><h3 class="question-title"><span class="qmark">Q01</span><span>ROS2란 무엇인가요?</span></h3><div class="answer"><span class="amark">답변</span><p>ROS2는 로봇의 여러 기능을 연결해서 함께 작동하도록 도와주는 개발 환경입니다. 이름에 운영체제가 들어가지만, 윈도우처럼 컴퓨터를 직접 운영하는 OS와는 다릅니다. 예를 들어 센서 정보를 읽는 프로그램과 모터를 움직이는 프로그램이 정해진 방식으로 데이터를 주고받게 해 줍니다. 수업에서는 ROS2를 이용해 PC에서 보낸 키보드 명령으로 실제 로봇을 움직여 봤습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>ROS2는 로봇의 여러 프로그램이 서로 정보를 주고받게 해 주는 개발 도구입니다. 수업에서는 ROS2를 이용해서 키보드로 실제 로봇을 움직였습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q02</span><span>로봇 개발에 ROS2를 사용하는 이유는 무엇인가요?</span></h3><div class="answer"><span class="amark">답변</span><p>로봇은 모터를 움직이는 일뿐 아니라 센서로 거리를 재고, 이동한 위치를 계산하는 일도 해야 합니다. 이런 기능을 한 프로그램에 모두 넣으면 수정하거나 오류를 찾기가 어려워집니다. ROS2를 사용하면 기능을 나누어 만들고 서로 연결할 수 있어서, 필요한 부분만 고치거나 새로운 기능을 추가하기가 편리합니다. 다른 사람이 만든 기능을 활용할 수 있다는 점도 장점이라고 생각합니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>로봇에는 모터 제어, 센서 측정처럼 여러 기능이 필요합니다. ROS2를 쓰면 기능을 따로 만들고 연결할 수 있어서 문제가 생겼을 때 고치거나 기능을 추가하기 쉽습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q03</span><span>아두이노만 이용한 제어와 ROS2를 함께 이용한 제어는 어떻게 다른가요?</span></h3><div class="answer"><span class="amark">답변</span><p>아두이노만 사용할 때는 파이썬 프로그램이 시리얼 통신으로 LED 명령을 직접 보냈습니다. ROS2에서는 명령을 만드는 Publisher 노드와 아두이노로 전달하는 Serial Bridge 노드로 역할을 나누고, 두 노드는 토픽으로 연결할 수 있습니다. 수업 후반에는 ESP32에서 받은 LiDAR 거리값도 PC에서 LaserScan 메시지로 바꿔 RViz2에 표시했습니다. 이런 방식은 기능을 따로 수정하거나 다른 프로그램과 연결하기에 좋다고 생각합니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>아두이노만 사용할 때는 프로그램이 LED 명령을 직접 보냈습니다. ROS2에서는 명령을 만드는 프로그램과 아두이노에 전달하는 프로그램을 나눠 토픽으로 연결할 수 있습니다. 그래서 여러 기능을 관리하기 더 쉽습니다.</p></div></div></div></section></div><div class="bottom-actions"><div class="pager"><button class="prev" data-index="-1" disabled="" type="button">← 이전 주제</button><button class="next" data-index="1" type="button">다음 주제 →</button></div></div></article><article aria-labelledby="tab-2" class="lesson" hidden="" id="lesson-2" role="tabpanel" tabindex="0">
+<div class="lesson-header"><p class="lesson-eyebrow">TOPIC 02 <b>/ 07</b></p><h2 class="lesson-title">로봇의 프로그램들은 어떻게 정보를 주고받을까?</h2><p class="lesson-subtitle">노드·토픽·발행과 구독, ESP32와 micro-ROS의 연결</p></div>
+<div class="lesson-body"><section aria-label="핵심 개념 정리" class="concept-area"><div class="concept-head"><span aria-hidden="true" class="icon-shape">✦</span><h3>핵심 개념 정리</h3></div><div class="concept-inner"><div class="keyline"><p>노드는 일을 나누어 맡고, 메시지 타입을 맞춘 토픽으로 데이터를 주고받는다. 통신 목적에 따라 Service와 Action도 사용한다.</p></div><section class="concept"><h3>1. 노드(Node)는 기능을 담당한다</h3><p><strong>노드</strong>는 특정 기능을 수행하는 프로그램 단위입니다. 예를 들어 로봇 이동 명령을 만드는 노드와 센서 데이터를 처리하는 노드를 따로 구성할 수 있습니다.</p><p>노드가 분리되어 있으면 기능을 수정하거나 문제가 발생한 부분을 찾는 데 도움이 됩니다.</p></section><section class="concept"><h3>2. 토픽(Topic)으로 데이터를 전달한다</h3><p><strong>토픽</strong>은 노드들이 메시지를 주고받는 통신 채널입니다. 메시지를 보내는 역할을 <strong>Publisher(발행자)</strong>, 받는 역할을 <strong>Subscriber(구독자)</strong>라고 합니다.</p><div class="simple-flow"><span>키보드 제어 노드<br/><small>Publisher</small></span><i>→</i><span>/cmd_vel 토픽</span><i>→</i><span>로봇 제어 노드<br/><small>Subscriber</small></span></div><p>서로 데이터를 주고받으려면 토픽 이름과 메시지 형식 등이 맞아야 합니다. <strong>노드는 역할, 토픽은 데이터의 전달 경로</strong>라는 차이를 기억하세요.</p></section><section class="concept"><h3>3. Topic·Service·Action은 언제 사용할까?</h3><p>ROS2에는 여러 노드가 소통하는 방법이 있습니다. <strong>Topic</strong>은 센서값처럼 계속 전달되는 데이터를 주고받고, <strong>Service</strong>는 요청하면 응답을 받는 방식입니다. <strong>Action</strong>은 시간이 걸리는 작업을 요청하고 진행 상황과 결과를 확인할 때 사용합니다.</p><p>이번 실습에서는 키보드 이동 명령과 센서값을 주고받는 <strong>Topic 방식</strong>을 직접 다루었습니다. Service와 Action은 통신 방식의 차이를 이해하는 수준으로 정리하면 됩니다.</p></section><section class="concept"><h3>4. 메시지 타입이 중요한 이유</h3><p><strong>메시지 타입(Message Type)</strong>은 데이터를 어떤 항목으로 구성할지 정한 형식입니다. 같은 토픽 이름을 사용하더라도 메시지 타입이 맞아야 통신할 수 있습니다. 실습에서는 이동 속도를 <strong>Twist</strong>, LiDAR 거리 정보를 <strong>LaserScan</strong> 형식으로 다뤘습니다.</p></section><section class="concept"><h3>5. ESP32와 PC의 ROS2는 어떻게 연결될까?</h3><p><strong>ESP32</strong>는 로봇의 센서나 모터를 제어하는 마이크로컨트롤러입니다. <strong>micro-ROS</strong>는 이런 작은 제어기가 ROS2 시스템과 통신할 수 있도록 도와주는 소프트웨어이고, <strong>micro-ROS Agent</strong>는 제어기와 PC 쪽 ROS2 사이의 통신을 중계합니다.</p><div class="simple-flow"><span>PC의 ROS2</span><i>↔</i><span>micro-ROS Agent</span><i>↔</i><span>ESP32</span></div><p>수업에서는 Wi-Fi를 이용해 PC와 ESP32를 연결했습니다. Docker와 WSL 등은 ROS2 환경을 실행하기 위해 사용한 도구이므로 설치 명령어까지 암기할 필요는 없습니다.</p></section><div class="did-class"><strong>실제 수업에서는</strong><p>PC에서 로봇의 이동 명령을 보내고, micro-ROS Agent를 거쳐 ESP32가 이를 받는 통신 구조를 확인했습니다.</p></div></div></section><section aria-label="면접 예상 질문" class="qa-wrap"><div class="qa-head"><div class="qa-heading"><span aria-hidden="true" class="icon-shape">Q</span><h3>면접 예상 질문과 답변</h3></div><button aria-label="답변 모두 가리기" aria-pressed="false" class="muted-btn answer-toggle" type="button">답변 가리고 연습하기</button></div><div class="qa-list"><div class="question"><h3 class="question-title"><span class="qmark">Q04</span><span>노드와 토픽의 차이는 무엇인가요?</span></h3><div class="answer"><span class="amark">답변</span><p>노드는 로봇에서 한 가지 일을 맡는 프로그램이고, 토픽은 노드들이 정보를 주고받는 통로입니다. 저는 단체 채팅방을 떠올리면서 이해했습니다. 채팅하는 사람이 노드라면 채팅방이 토픽인 셈입니다. 수업에서는 키보드 제어 노드가 /cmd_vel 토픽으로 속도 명령을 보내고, 로봇 제어 노드가 그 명령을 받아 로봇을 움직였습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>노드는 일을 하는 프로그램이고, 토픽은 그 프로그램들이 정보를 주고받는 통로입니다. 수업에서는 키보드 노드가 /cmd_vel 토픽으로 보낸 명령을 로봇이 받아 움직였습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q05</span><span>Publisher와 Subscriber는 무엇인가요?</span></h3><div class="answer"><span class="amark">답변</span><p>Publisher는 토픽에 메시지를 보내는 쪽이고, Subscriber는 그 메시지를 받아 사용하는 쪽입니다. 유튜브 채널에 영상을 올리는 사람과 그 영상을 구독해서 보는 사람을 떠올리면 이해하기 쉽습니다. ROS2에서는 보내는 프로그램이 받는 프로그램을 하나씩 지정하지 않아도 됩니다. 그래서 같은 데이터를 여러 프로그램에서 사용하거나 새로운 프로그램을 연결하기 편리합니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>Publisher는 정보를 보내고, Subscriber는 그 정보를 받아 사용합니다. 예를 들어 키보드 노드가 속도 명령을 보내면 로봇 제어 노드가 받아 움직이는 방식입니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q06</span><span>ROS2의 Topic, Service, Action은 어떻게 다른가요?</span></h3><div class="answer"><span class="amark">답변</span><p>Topic은 센서값이나 속도 명령처럼 계속 나오는 정보를 주고받을 때 사용합니다. Service는 한 번 요청하고 결과를 응답받는 방식이고, Action은 목적지로 이동하기처럼 시간이 걸리는 작업의 진행 상황도 확인할 수 있습니다. 수업에서는 /cmd_vel로 이동 명령을 보내는 Topic 통신을 직접 실습했습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>Topic은 정보를 계속 보내는 방식이고, Service는 요청하면 답을 받는 방식입니다. Action은 시간이 걸리는 작업의 진행 상황도 알려 줍니다. 수업에서는 Topic을 사용했습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q07</span><span>토픽 이름과 메시지 타입을 모두 맞춰야 하는 이유는 무엇인가요?</span></h3><div class="answer"><span class="amark">답변</span><p>토픽 이름은 데이터를 주고받는 통로의 이름이고, 메시지 타입은 그 통로에 담는 데이터의 형식입니다. 이름이 같더라도 데이터 형식이 다르면 제대로 주고받을 수 없습니다. 수업에서는 /cmd_vel 토픽에 Twist 형식의 속도 명령을 보내고, /scan 토픽에는 LaserScan 형식의 거리 정보를 보냈습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>토픽 이름은 통로 이름이고, 메시지 타입은 데이터 형식입니다. 둘 다 맞아야 통신할 수 있습니다. 예를 들어 /cmd_vel은 Twist, /scan은 LaserScan 형식을 사용했습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q08</span><span>ROS2에서 실제로 전달되는 데이터를 어떻게 확인했나요?</span></h3><div class="answer"><span class="amark">답변</span><p>수업에서는 터미널에서 ros2 topic echo 명령어로 토픽에 어떤 데이터가 전달되는지 확인했습니다. 예를 들어 /joint_states에서는 바퀴의 회전 상태를, /odom에서는 로봇의 이동 정보를, /scan에서는 LiDAR가 측정한 거리값을 볼 수 있었습니다. 화면에 나온 숫자와 정보를 비교하면서 센서 데이터가 ROS2를 통해 전달된다는 것을 확인했습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>터미널에서 ros2 topic echo 명령어로 데이터가 들어오는지 확인했습니다. 예를 들어 /odom은 로봇의 이동 정보, /scan은 LiDAR의 거리 정보를 보여 줍니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q09</span><span>ESP32와 micro-ROS Agent는 각각 어떤 역할을 하나요?</span></h3><div class="answer"><span class="amark">답변</span><p>ESP32는 로봇에 달린 센서값을 읽고 모터를 제어하는 작은 제어기입니다. PC와 달리 자원이 제한되어 있어서 일반적인 ROS2 환경을 그대로 실행하기는 어렵습니다. 그래서 ESP32에서는 작은 제어기용인 micro-ROS를 사용하고, PC 쪽의 micro-ROS Agent가 ROS2와 데이터를 주고받도록 연결해 줍니다. 수업에서는 이 둘을 Wi-Fi로 연결해 로봇에 명령을 전달했습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>ESP32는 로봇의 센서와 모터를 제어합니다. micro-ROS Agent는 ESP32와 PC의 ROS2가 서로 통신하도록 이어 주는 역할을 합니다. 수업에서는 Wi-Fi로 연결했습니다.</p></div></div></div></section></div><div class="bottom-actions"><div class="pager"><button class="prev" data-index="0" type="button">← 이전 주제</button><button class="next" data-index="2" type="button">다음 주제 →</button></div></div></article><article aria-labelledby="tab-3" class="lesson" hidden="" id="lesson-3" role="tabpanel" tabindex="0">
+<div class="lesson-header"><p class="lesson-eyebrow">TOPIC 03 <b>/ 07</b></p><h2 class="lesson-title">키보드 입력으로 로봇이 움직이는 원리는?</h2><p class="lesson-subtitle">속도 명령, 바퀴 속도 차이, 안정적인 이동 제어</p></div>
+<div class="lesson-body"><section aria-label="핵심 개념 정리" class="concept-area"><div class="concept-head"><span aria-hidden="true" class="icon-shape">✦</span><h3>핵심 개념 정리</h3></div><div class="concept-inner"><div class="keyline"><p>키보드에서 이동 방향을 선택하면 ROS2가 속도 명령을 전달하고, ESP32가 모터를 제어하여 실제 로봇을 움직인다.</p></div><section class="concept"><h3>1. 로봇은 어떤 명령을 받을까?</h3><p>로봇을 움직일 때는 단순히 “전진”이라는 말만 보내는 것이 아니라 <strong>얼마나 빠르게 직선으로 이동할지</strong>와 <strong>얼마나 빠르게 회전할지</strong>를 나타내는 속도 정보를 전달할 수 있습니다.</p><p>ROS2에서 이런 속도 정보를 담는 대표적인 메시지가 <strong>Twist</strong>이며, 실습에서는 <strong>/cmd_vel</strong> 토픽으로 로봇의 속도 명령을 보냈습니다. 명령은 원하는 속도이고 실제 이동 결과 그 자체는 아닙니다.</p><p>실습에서 사용한 <strong>linear.x</strong>는 전진·후진 속도를, <strong>angular.z</strong>는 왼쪽·오른쪽 회전 속도를 뜻합니다. ESP32는 이 값을 전달받아 바퀴를 제어했습니다.</p></section><section class="concept"><h3>2. 양쪽 바퀴의 속도 차이로 방향을 바꾼다</h3><p>실습한 이동 로봇은 왼쪽 바퀴와 오른쪽 바퀴의 회전 속도를 조절해 이동 방향을 바꿉니다. 이를 <strong>차동 구동</strong> 방식이라고 합니다.</p><div class="comparison"><div><strong>직진</strong><span>왼쪽과 오른쪽 바퀴가 같은 방향으로 비슷한 속도로 회전</span></div><div><strong>회전</strong><span>양쪽 바퀴의 속도에 차이가 생기면 로봇이 한쪽으로 돌아감</span></div><div><strong>제자리 회전</strong><span>양쪽 바퀴가 서로 반대 방향으로 회전</span></div></div><p>실제 모터에 전달할 바퀴별 속도는 로봇의 바퀴 간 거리와 바퀴 크기 등을 고려해 계산할 수 있습니다.</p></section><section class="concept"><h3>3. 속도를 부드럽게 바꾸는 이유</h3><p>로봇의 목표 속도를 갑자기 크게 바꾸면 모터에 부담이 생기거나 바퀴가 미끄러지는 등 동작이 불안정해질 수 있습니다. 수업에서는 <strong>속도를 단계적으로 변화시키는 키보드 제어</strong>도 실습했습니다.</p></section><div class="did-class"><strong>실제 수업에서는</strong><p>키보드 조작에 따라 속도 명령을 전달하여 로봇을 전진·후진·회전시켰고, 속도를 단계적으로 바꾸는 제어도 확인했습니다.</p></div></div></section><section aria-label="면접 예상 질문" class="qa-wrap"><div class="qa-head"><div class="qa-heading"><span aria-hidden="true" class="icon-shape">Q</span><h3>면접 예상 질문과 답변</h3></div><button aria-label="답변 모두 가리기" aria-pressed="false" class="muted-btn answer-toggle" type="button">답변 가리고 연습하기</button></div><div class="qa-list"><div class="question"><h3 class="question-title"><span class="qmark">Q10</span><span>키보드로 실제 로봇을 어떻게 움직였나요?</span></h3><div class="answer"><span class="amark">답변</span><p>키보드에서 이동 키를 누르면 PC의 노드가 Twist 메시지에 전진·후진 속도(linear.x)와 회전 속도(angular.z)를 담아 /cmd_vel 토픽으로 보냅니다. 이 메시지는 micro-ROS Agent를 거쳐 ESP32에 전달되고, ESP32는 값을 이용해 왼쪽과 오른쪽 모터를 제어합니다. PC에서 보낸 속도 명령이 실제 바퀴의 움직임으로 이어지는 과정을 직접 확인했습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>키보드로 명령을 주면 PC가 /cmd_vel 토픽으로 속도값을 보냅니다. linear.x는 앞뒤 이동, angular.z는 회전 속도입니다. ESP32가 이 값을 받아 모터를 움직입니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q11</span><span>로봇은 어떻게 방향을 바꾸나요?</span></h3><div class="answer"><span class="amark">답변</span><p>수업에서 사용한 로봇은 자동차처럼 바퀴의 방향을 꺾지 않고, 왼쪽과 오른쪽 바퀴의 속도를 다르게 해서 방향을 바꿉니다. 오른쪽 바퀴가 더 빠르게 앞으로 돌면 왼쪽으로, 왼쪽 바퀴가 더 빠르면 오른쪽으로 회전합니다. 양쪽 바퀴를 반대 방향으로 돌리면 제자리에서도 회전할 수 있습니다. 이런 움직임을 차동 구동이라고 합니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>양쪽 바퀴의 속도를 다르게 하면 로봇이 방향을 바꿉니다. 오른쪽 바퀴가 더 빠르면 왼쪽으로 돌고, 두 바퀴가 반대 방향으로 돌면 제자리에서 회전합니다. 이를 차동 구동이라고 합니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q12</span><span>로봇의 속도를 천천히 바꾸는 이유는 무엇인가요?</span></h3><div class="answer"><span class="amark">답변</span><p>로봇의 속도를 갑자기 올리거나 줄이면 급출발이나 급정거를 하는 것처럼 움직임이 불안정해질 수 있습니다. 바퀴가 미끄러지면 실제 이동 거리와 센서로 계산한 거리도 달라질 수 있습니다. 그래서 수업에서는 속도를 한 번에 바꾸기보다 조금씩 올리고 내리는 방식을 사용했습니다. 이렇게 하면 로봇이 더 부드럽고 안정적으로 움직일 수 있습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>속도를 갑자기 바꾸면 로봇이 덜컹거리거나 바퀴가 미끄러질 수 있습니다. 그래서 속도를 조금씩 바꾸면 더 부드럽고 안정적으로 움직일 수 있습니다.</p></div></div></div></section></div><div class="bottom-actions"><div class="pager"><button class="prev" data-index="1" type="button">← 이전 주제</button><button class="next" data-index="3" type="button">다음 주제 →</button></div></div></article><article aria-labelledby="tab-4" class="lesson" hidden="" id="lesson-4" role="tabpanel" tabindex="0">
+<div class="lesson-header"><p class="lesson-eyebrow">TOPIC 04 <b>/ 07</b></p><h2 class="lesson-title">로봇은 자신이 얼마나 이동했는지 어떻게 알까?</h2><p class="lesson-subtitle">엔코더·자이로센서, Telemetry, Odometry</p></div>
+<div class="lesson-body"><section aria-label="핵심 개념 정리" class="concept-area"><div class="concept-head"><span aria-hidden="true" class="icon-shape">✦</span><h3>핵심 개념 정리</h3></div><div class="concept-inner"><div class="keyline"><p>ESP32에서 받은 원시 센서값을 PC에서 처리해 바퀴 상태, 로봇 이동 상태, 좌표계 정보로 나누어 확인한다.</p></div><section class="concept"><h3>1. 센서는 움직임을 측정한다</h3><p><strong>엔코더(Encoder)</strong>는 바퀴가 얼마나 회전했는지 측정합니다. 바퀴의 회전량과 크기를 알면 이동 거리를 추정할 수 있습니다.</p><p><strong>자이로센서(Gyroscope)</strong>는 로봇의 회전 각속도를 측정합니다. 로봇이 어느 정도 방향을 바꾸었는지 판단하는 데 활용합니다.</p><div class="definition-pair"><div><span>엔코더</span><strong>바퀴 회전량</strong><small>이동 거리 추정에 활용</small></div><div><span>자이로센서</span><strong>회전 각속도</strong><small>방향 변화 추정에 활용</small></div></div></section><section class="concept"><h3>2. Telemetry와 Odometry는 다르다</h3><p><strong>Telemetry(원격 측정 정보)</strong>는 로봇이 측정한 센서값과 상태 정보를 외부로 보내는 것을 말합니다. 실습에서는 바퀴의 엔코더 변화량, 자이로센서 정보, 배터리 전압, Wi-Fi 신호 세기 등을 전달했습니다.</p><p><strong>Odometry(오도메트리)</strong>는 엔코더 등의 측정값을 이용해 로봇의 위치·방향·속도 같은 이동 상태를 추정하는 방법입니다. 로봇이 실제로 어떻게 움직였는지를 알아보는 데 사용합니다.</p></section><section class="concept"><h3>3. 원시 센서값을 ROS2 상태 정보로 바꾼다</h3><p>ESP32는 엔코더 변화량, 자이로센서값, 배터리 전압, Wi-Fi 신호 세기 같은 원시 <strong>Telemetry</strong>를 PC로 전달했습니다. PC의 <strong>robot_telemetry_publisher.py</strong>는 이를 처리해 <strong>/joint_states</strong>(바퀴·관절 상태), <strong>/odom</strong>(로봇의 이동 상태), <strong>/tf</strong>(좌표계 사이의 위치 관계) 등의 토픽으로 발행했습니다.</p><div class="simple-flow"><span>ESP32<br/><small>원시 Telemetry</small></span><i>→</i><span>PC 데이터 변환<br/><small>robot_telemetry_publisher.py</small></span><i>→</i><span>/joint_states · /odom · /tf</span></div><p>LiDAR 데이터는 별도의 <strong>lidar_publisher.py</strong>에서 LaserScan으로 변환해 <strong>/scan</strong> 토픽으로 전달했습니다. 바퀴 회전 상태를 나타내는 JointState와 로봇 전체의 이동 상태를 나타내는 Odometry를 구분해야 합니다.</p></section><section class="concept"><h3>4. 위치 추정에 오차가 생기는 이유</h3><p>바퀴가 헛돌거나 바닥에서 미끄러지면 바퀴 회전량으로 계산한 이동 거리와 실제 이동 거리가 달라질 수 있습니다. 센서 자체에도 측정 오차가 있어서 이동할수록 오차가 누적되기도 합니다.</p><p>따라서 <strong>로봇에 전달한 속도 명령</strong>과 <strong>센서로 추정한 이동 상태</strong>를 구별해야 합니다.</p></section><div class="did-class"><strong>실제 수업에서는</strong><p>ESP32가 전송한 로봇 상태 데이터를 이용하여 바퀴 상태와 이동 상태 정보를 만들고, 실제 로봇을 움직이면서 변화를 확인했습니다.</p></div></div></section><section aria-label="면접 예상 질문" class="qa-wrap"><div class="qa-head"><div class="qa-heading"><span aria-hidden="true" class="icon-shape">Q</span><h3>면접 예상 질문과 답변</h3></div><button aria-label="답변 모두 가리기" aria-pressed="false" class="muted-btn answer-toggle" type="button">답변 가리고 연습하기</button></div><div class="qa-list"><div class="question"><h3 class="question-title"><span class="qmark">Q13</span><span>로봇이 얼마나 이동했는지는 어떻게 확인할 수 있나요?</span></h3><div class="answer"><span class="amark">답변</span><p>바퀴에 달린 엔코더로 바퀴가 얼마나 회전했는지 확인할 수 있습니다. 바퀴가 한 바퀴 돌 때 이동하는 거리는 바퀴 둘레이므로, 회전한 양을 이용해 이동 거리를 대략 계산할 수 있습니다. 로봇이 방향을 얼마나 바꾸었는지는 자이로센서의 회전 정보를 함께 참고합니다. 다만 바퀴가 미끄러지면 계산한 거리와 실제 거리가 다를 수 있습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>엔코더로 바퀴가 얼마나 돌았는지 측정하고, 바퀴 둘레를 이용해 이동 거리를 계산합니다. 방향 변화는 자이로센서의 정보를 참고합니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q14</span><span>엔코더와 자이로센서는 어떤 차이가 있나요?</span></h3><div class="answer"><span class="amark">답변</span><p>엔코더는 바퀴가 얼마나 돌았는지를 측정하고, 자이로센서는 로봇 몸체가 얼마나 빠르게 회전하는지를 측정합니다. 엔코더가 걸음 수를 세는 만보기라면, 자이로센서는 몸을 돌리는 움직임을 알려 주는 센서라고 생각하면 쉽습니다. 엔코더는 이동 거리 추정에, 자이로센서는 방향 변화 추정에 도움이 됩니다. 두 정보를 함께 참고하면 로봇의 움직임을 더 잘 파악할 수 있습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>엔코더는 바퀴의 회전량을 재고, 자이로센서는 로봇 몸체의 회전 속도를 잽니다. 엔코더로 이동 거리를, 자이로센서로 방향 변화를 추정할 수 있습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q15</span><span>Odometry란 무엇인가요?</span></h3><div class="answer"><span class="amark">답변</span><p>Odometry는 엔코더 같은 센서값을 이용해 로봇이 출발한 위치에서 어느 쪽으로 얼마나 이동했는지 추정하는 방법입니다. 눈을 감고 걸으면서 걸음 수와 몸을 돌린 방향을 기억해 현재 위치를 짐작하는 것과 비슷합니다. 수업에서는 ESP32에서 전달한 엔코더 정보를 바탕으로 로봇의 이동 상태를 계산하고 RViz2에서 확인했습니다. 정확한 위치를 직접 측정한다기보다 움직임을 바탕으로 추정한다는 점이 중요합니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>Odometry는 센서값으로 로봇이 얼마나 이동했고 어느 방향을 보고 있는지 계산하는 방법입니다. 수업에서는 엔코더 정보를 이용해 계산한 이동 상태를 RViz2에서 확인했습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q16</span><span>센서로 추정한 위치가 실제 위치와 다를 수 있는 이유는 무엇인가요?</span></h3><div class="answer"><span class="amark">답변</span><p>엔코더는 바퀴가 회전한 양을 측정하지만, 바퀴가 헛돌거나 미끄러지면 그만큼 로봇이 실제로 이동하지는 않습니다. 센서 측정값에도 작은 오차가 있습니다. 이런 차이가 이동하는 동안 계속 쌓이면 계산한 위치가 실제 위치에서 점점 벗어날 수 있습니다. 그래서 로봇의 위치를 더 정확하게 알아내려면 LiDAR 같은 다른 센서 정보로 보정하기도 합니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>바퀴가 미끄러지면 바퀴가 돈 거리와 실제 이동 거리가 달라집니다. 센서에도 오차가 있어서 움직일수록 위치 계산이 틀어질 수 있습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q17</span><span>ESP32가 보낸 Telemetry 데이터를 PC에서 어떻게 처리했나요?</span></h3><div class="answer"><span class="amark">답변</span><p>ESP32가 바퀴 엔코더 변화량, 자이로센서값, 배터리 전압 같은 정보를 보내면, PC의 robot_telemetry_publisher.py가 이 값을 받아 처리했습니다. 이를 바탕으로 바퀴 상태를 나타내는 /joint_states, 로봇 이동 상태를 나타내는 /odom, 좌표계 관계를 나타내는 /tf를 발행했습니다. LiDAR 데이터는 별도의 lidar_publisher.py에서 /scan으로 보냈습니다. 원시 센서값을 용도에 맞게 바꾸어 여러 프로그램이 사용할 수 있도록 한 것입니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>ESP32가 보낸 센서값을 PC 프로그램이 받아 로봇 상태 정보로 바꿨습니다. 바퀴 정보는 /joint_states, 이동 정보는 /odom, 좌표계 정보는 /tf로 보냈습니다. LiDAR 정보는 /scan으로 보냈습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q18</span><span>JointState와 Odometry는 무엇이 다른가요?</span></h3><div class="answer"><span class="amark">답변</span><p>JointState는 바퀴 같은 각 관절이 얼마나 회전했는지, 얼마나 빠르게 움직이는지를 나타내는 정보입니다. Odometry는 로봇 전체가 어디로 얼마나 이동했고 어느 방향을 보고 있는지 추정한 정보입니다. 수업에서는 RViz2로 바퀴 움직임과 로봇 전체의 이동을 각각 확인했습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>JointState는 바퀴나 관절의 움직임을 나타냅니다. Odometry는 로봇 전체가 얼마나 이동했는지 알려 줍니다. 그래서 바퀴 상태와 로봇 위치를 구분해서 볼 수 있습니다.</p></div></div></div></section></div><div class="bottom-actions"><div class="pager"><button class="prev" data-index="2" type="button">← 이전 주제</button><button class="next" data-index="4" type="button">다음 주제 →</button></div></div></article><article aria-labelledby="tab-5" class="lesson" hidden="" id="lesson-5" role="tabpanel" tabindex="0">
+<div class="lesson-header"><p class="lesson-eyebrow">TOPIC 05 <b>/ 07</b></p><h2 class="lesson-title">로봇은 주변 장애물을 어떻게 인식할까?</h2><p class="lesson-subtitle">레이저 거리 측정과 주변 환경 정보의 표현</p></div>
+<div class="lesson-body"><section aria-label="핵심 개념 정리" class="concept-area"><div class="concept-head"><span aria-hidden="true" class="icon-shape">✦</span><h3>핵심 개념 정리</h3></div><div class="concept-inner"><div class="keyline"><p>LiDAR는 주변 물체까지의 거리를 측정한다. 거리 데이터를 해석해야 장애물 회피나 지도 작성에 활용할 수 있다.</p></div><section class="concept"><h3>1. LiDAR는 무엇을 측정할까?</h3><p><strong>LiDAR(Light Detection and Ranging)</strong>는 레이저를 이용하여 주변 물체까지의 거리를 측정하는 센서입니다. 레이저가 반사되어 돌아오는 신호를 분석해 거리를 알아냅니다.</p><p>2차원 LiDAR는 여러 방향의 거리를 연속으로 측정하므로 로봇 주변 물체가 어느 방향에 얼마나 떨어져 있는지 파악하는 데 활용할 수 있습니다.</p></section><section class="concept"><h3>2. 거리 데이터를 화면에서 확인하는 과정</h3><p>수업에서는 ESP32가 보낸 LiDAR의 원시 거리 데이터를 PC의 lidar_publisher.py에서 LaserScan 메시지 형식으로 정리하고, ROS2의 /scan 토픽으로 발행했습니다.</p><div class="simple-flow"><span>LiDAR 거리 측정</span><i>→</i><span>ROS2 데이터 전달</span><i>→</i><span>RViz2 화면 표시</span></div><p>RViz2에서는 여러 방향의 측정값이 점 형태로 나타나 주변 물체의 배치를 확인할 수 있습니다.</p></section><section class="concept"><h3>3. 환경 인식과 자율주행의 관계</h3><p>LiDAR 데이터는 장애물 감지, 주변 환경 파악, 지도 작성 등의 기초 자료로 사용할 수 있습니다. 그러나 <strong>LiDAR가 거리값을 측정하는 것</strong>과 <strong>로봇이 스스로 피하거나 경로를 계획하는 것</strong>은 다릅니다. 후자에는 데이터를 해석하고 판단하는 알고리즘이 추가로 필요합니다.</p></section><div class="did-class"><strong>실제 수업에서는</strong><p>LiDAR 측정 데이터가 ROS2에서 전달되는 과정을 확인하고, RViz2에서 주변 물체까지의 거리 정보를 시각화했습니다.</p></div></div></section><section aria-label="면접 예상 질문" class="qa-wrap"><div class="qa-head"><div class="qa-heading"><span aria-hidden="true" class="icon-shape">Q</span><h3>면접 예상 질문과 답변</h3></div><button aria-label="답변 모두 가리기" aria-pressed="false" class="muted-btn answer-toggle" type="button">답변 가리고 연습하기</button></div><div class="qa-list"><div class="question"><h3 class="question-title"><span class="qmark">Q19</span><span>LiDAR는 어떤 센서인가요?</span></h3><div class="answer"><span class="amark">답변</span><p>LiDAR는 레이저를 이용해 주변 물체까지의 거리를 측정하는 센서입니다. 레이저가 물체에 반사되어 돌아오는 신호를 이용해 거리를 알아냅니다. 수업에서 사용한 2차원 LiDAR는 여러 방향을 차례로 측정해서, 로봇 주변의 어느 방향에 물체가 있는지 확인하는 데 도움이 됐습니다. 사람 눈으로 주위를 둘러보듯 주변을 거리 정보로 파악한다고 이해했습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>LiDAR는 레이저로 주변 물체까지의 거리를 재는 센서입니다. 여러 방향의 거리를 측정해 로봇 주변에 물체가 어디 있는지 알 수 있습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q20</span><span>LiDAR가 자율주행 로봇에서 중요한 이유는 무엇인가요?</span></h3><div class="answer"><span class="amark">답변</span><p>자율주행 로봇이 혼자 움직이려면 주변에 벽이나 장애물이 있는지 알아야 합니다. LiDAR는 물체까지의 거리를 알려 주기 때문에 주변을 살피고 지도를 만드는 데 필요한 정보를 제공합니다. 다만 LiDAR가 거리를 측정한다고 로봇이 저절로 장애물을 피하는 것은 아닙니다. 그 거리 정보를 바탕으로 움직임을 판단하고 경로를 정하는 프로그램이 추가로 필요합니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>자율주행 로봇은 장애물이 어디 있는지 알아야 안전하게 움직일 수 있습니다. LiDAR는 그 거리를 알려 줍니다. 하지만 실제로 장애물을 피하려면 판단하는 프로그램도 필요합니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q21</span><span>LiDAR를 이용해 어떤 실습을 했나요?</span></h3><div class="answer"><span class="amark">답변</span><p>수업에서는 LiDAR가 측정한 거리값을 ESP32를 통해 PC로 전달했습니다. PC에서 실행한 lidar_publisher.py가 원시 데이터를 LaserScan 형식으로 바꿔 /scan 토픽에 보냈습니다. RViz2에서 이 데이터를 표시하니 여러 방향의 거리값이 점으로 나타나 주변 벽이나 물체의 위치를 확인할 수 있었습니다. 숫자로 받은 센서 데이터를 화면에서 이해하기 쉬운 모습으로 확인한 실습이었습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>LiDAR가 잰 거리값을 ESP32에서 PC로 보냈습니다. PC가 LaserScan 형식으로 바꾸어 /scan으로 전달하면 RViz2에서 점으로 표시돼 주변 물체를 확인할 수 있었습니다.</p></div></div></div></section></div><div class="bottom-actions"><div class="pager"><button class="prev" data-index="3" type="button">← 이전 주제</button><button class="next" data-index="5" type="button">다음 주제 →</button></div></div></article><article aria-labelledby="tab-6" class="lesson" hidden="" id="lesson-6" role="tabpanel" tabindex="0">
+<div class="lesson-header"><p class="lesson-eyebrow">TOPIC 06 <b>/ 07</b></p><h2 class="lesson-title">실제 로봇의 구조와 움직임을 어떻게 화면에 나타낼까?</h2><p class="lesson-subtitle">URDF 모델링, RViz2 시각화, 좌표계 관계</p></div>
+<div class="lesson-body"><section aria-label="핵심 개념 정리" class="concept-area"><div class="concept-head"><span aria-hidden="true" class="icon-shape">✦</span><h3>핵심 개념 정리</h3></div><div class="concept-inner"><div class="keyline"><p>URDF는 Link와 Joint로 로봇의 구조를 설명하고, TF와 RViz2는 위치 관계와 센서 데이터를 화면에서 확인하게 해 준다.</p></div><section class="concept"><h3>1. URDF는 로봇의 구조를 정의한다</h3><p><strong>URDF(Unified Robot Description Format)</strong>는 로봇의 몸체·바퀴·센서 같은 부품과 그 연결 관계를 표현하는 형식입니다.</p><p>로봇을 구성하는 각 부품을 <strong>Link(링크)</strong>라고 하고, 부품 사이의 연결 관계와 움직임 방식을 <strong>Joint(조인트)</strong>로 정의합니다. 예를 들어 바퀴는 회전할 수 있도록, 차체에 고정된 센서는 움직이지 않도록 정의할 수 있습니다.</p><p>실습에서 바퀴에는 계속 회전 가능한 <strong>continuous</strong> 관절을, 몸체에 고정된 부품에는 <strong>fixed</strong> 연결을 사용했습니다.</p></section><section class="concept"><h3>2. RViz2는 로봇과 데이터를 보여준다</h3><p><strong>RViz2</strong>는 ROS2의 대표적인 3차원 시각화 도구입니다. URDF로 만든 로봇 모델뿐 아니라 바퀴 회전 상태, 로봇의 위치·방향, LiDAR 데이터 등을 표시할 수 있습니다.</p><div class="comparison"><div><strong>URDF</strong><span>로봇 부품의 구조와 연결 관계를 정의</span></div><div><strong>RViz2</strong><span>로봇 모델과 센서·이동 상태를 화면에 표시</span></div></div><p>RViz2는 시각화 도구이므로 그 자체가 물리적 움직임을 계산하는 시뮬레이터인 것은 아닙니다.</p><p><strong>robot_state_publisher</strong>는 로봇의 모델과 관절 정보를 이용해 좌표계 관계를 발행하는 역할을 합니다. 실습에서는 <strong>joint_state_publisher_gui</strong>로 바퀴 관절 값을 바꾸어 모델의 움직임을 확인했습니다.</p></section><section class="concept"><h3>3. TF는 좌표계를 연결한다</h3><p>로봇의 몸체, 바퀴, LiDAR 등에는 각각 위치를 표현하는 기준이 있습니다. <strong>TF</strong>는 이 좌표계들 사이의 위치와 방향 관계를 나타냅니다.</p><p>예를 들어 로봇 본체를 기준으로 LiDAR가 어느 위치에 달려 있는지 알아야 LiDAR 측정값을 로봇의 위치에 맞게 화면에 표시할 수 있습니다.</p><p>예를 들어 <strong>odom</strong>은 로봇 이동을 추정하는 기준 좌표계이고, <strong>base_link</strong>는 로봇 본체를 기준으로 하는 좌표계입니다. 수업에서는 이 둘의 관계를 /tf에서 확인했습니다.</p></section><div class="did-class"><strong>실제 수업에서는</strong><p>URDF로 차체·바퀴·LiDAR 등의 위치와 연결을 정의하고, RViz2에서 모델과 TF·바퀴 상태·Odometry·LaserScan의 표시를 확인했습니다.</p></div></div></section><section aria-label="면접 예상 질문" class="qa-wrap"><div class="qa-head"><div class="qa-heading"><span aria-hidden="true" class="icon-shape">Q</span><h3>면접 예상 질문과 답변</h3></div><button aria-label="답변 모두 가리기" aria-pressed="false" class="muted-btn answer-toggle" type="button">답변 가리고 연습하기</button></div><div class="qa-list"><div class="question"><h3 class="question-title"><span class="qmark">Q22</span><span>URDF로 어떤 활동을 했나요?</span></h3><div class="answer"><span class="amark">답변</span><p>URDF 파일에서 로봇의 몸체와 바퀴, LiDAR를 각각 부품으로 표현하고 연결 관계를 정했습니다. 바퀴는 계속 회전할 수 있는 관절로, 고정된 부품은 움직이지 않는 연결로 설정했습니다. 수업에서는 바퀴의 위치와 방향을 수정하고, joint_state_publisher_gui로 관절 값을 바꾸면서 RViz2에 나타나는 로봇 모델을 확인했습니다. 실제 로봇 구조를 화면에 맞춰 표현하는 과정이었습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>URDF로 로봇 몸체와 바퀴의 위치와 연결 관계를 정했습니다. 바퀴가 회전하도록 설정하고 RViz2에서 로봇 모양을 확인했습니다. 관절 값을 바꿔 바퀴 움직임도 살펴봤습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q23</span><span>URDF와 RViz2는 무엇이 다른가요?</span></h3><div class="answer"><span class="amark">답변</span><p>URDF는 로봇의 부품과 연결 관계를 적어 놓은 설계도 같은 파일 형식입니다. 반면 RViz2는 그 설계도를 바탕으로 로봇 모델을 보여 주고, 센서 정보나 이동 상태도 화면에 표시하는 프로그램입니다. 쉽게 말하면 URDF가 로봇이 어떻게 생겼는지 설명한다면 RViz2는 그것을 눈으로 확인하게 해 줍니다. 다만 RViz2는 시각화 도구이지, 로봇의 물리적인 움직임을 직접 계산하는 시뮬레이터는 아닙니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>URDF는 로봇의 몸체와 바퀴 같은 구조를 설명하는 설계도입니다. RViz2는 그 로봇 모델과 센서 데이터를 화면에 보여 주는 프로그램입니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q24</span><span>로봇에서 좌표계 정보가 필요한 이유는 무엇인가요?</span></h3><div class="answer"><span class="amark">답변</span><p>로봇 몸체와 LiDAR는 기준으로 삼는 위치가 다르기 때문에 센서가 측정한 값을 같은 좌표에서 보려면 위치 관계를 알아야 합니다. TF는 이렇게 서로 다른 좌표계 사이의 위치와 방향 관계를 나타냅니다. 예를 들어 odom은 이동한 위치를 추정하는 기준이고 base_link는 로봇 본체의 기준입니다. 수업에서는 /tf와 RViz2를 통해 이 좌표계들이 어떻게 연결되는지 확인했습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>로봇 몸체와 센서는 기준 위치가 달라서 좌표계를 맞춰야 합니다. TF는 서로 다른 좌표계의 위치와 방향 관계를 알려 줍니다. 예를 들어 odom은 이동 기준이고 base_link는 로봇 몸체 기준입니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q25</span><span>URDF에서 Link와 Joint는 무엇이 다른가요?</span></h3><div class="answer"><span class="amark">답변</span><p>Link는 로봇을 이루는 몸체나 바퀴처럼 하나의 부품을 나타내고, Joint는 두 Link가 어떻게 연결되고 움직이는지 정하는 부분입니다. 수업에서는 바퀴가 계속 회전할 수 있도록 continuous Joint를 사용하고, 움직이지 않는 부품은 fixed Joint로 연결했습니다. Link가 부품이라면 Joint는 부품 사이의 연결 방식이라고 이해했습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>Link는 로봇의 몸체나 바퀴 같은 부품입니다. Joint는 그 부품들을 어떻게 연결하고 움직이게 할지 정합니다. 바퀴는 continuous, 고정 부품은 fixed로 설정했습니다.</p></div></div></div></section></div><div class="bottom-actions"><div class="pager"><button class="prev" data-index="4" type="button">← 이전 주제</button><button class="next" data-index="6" type="button">다음 주제 →</button></div></div></article><article aria-labelledby="tab-7" class="lesson lesson-interview" hidden="" id="lesson-7" role="tabpanel" tabindex="0">
+<div class="lesson-header"><p class="lesson-eyebrow">TOPIC 07 <b>/ 07</b></p><h2 class="lesson-title">ROS2 수업에서 무엇을 직접 해 보았나요?</h2><p class="lesson-subtitle">실제 실습 경험을 묻는 대학 면접 예상 질문</p></div>
+<div class="lesson-body"><section aria-label="면접 예상 질문" class="qa-wrap"><div class="qa-head"><div class="qa-heading"><span aria-hidden="true" class="icon-shape">Q</span><h3>면접 예상 질문과 답변</h3></div><button aria-label="답변 모두 가리기" aria-pressed="false" class="muted-btn answer-toggle" type="button">답변 가리고 연습하기</button></div><div class="qa-list"><div class="question"><h3 class="question-title"><span class="qmark">Q26</span><span>ROS2 수업에서 어떤 활동을 했는지 설명해 보세요.</span></h3><div class="answer"><span class="amark">답변</span><p>수업에서 ROS2의 노드와 토픽을 배우고, 키보드로 속도 명령을 보내 실제 로봇을 전진·후진·회전시켰습니다. 그다음 ESP32가 보낸 엔코더와 자이로센서 데이터를 PC에서 처리해 로봇의 이동 상태를 확인했습니다. LiDAR 거리값도 LaserScan 메시지로 바꾸어 /scan에 전달했습니다. URDF로 로봇 구조를 표현하고 RViz2에서 TF, 바퀴 상태, Odometry, LiDAR 데이터를 확인한 것이 전체 실습 흐름입니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>ROS2로 키보드 명령을 보내 실제 로봇을 움직였습니다. 센서값으로 바퀴 상태와 이동 정보를 확인하고 LiDAR로 주변 거리를 측정했습니다. 마지막으로 RViz2에서 로봇 모델과 센서 정보를 함께 봤습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q27</span><span>수업에서 새롭게 알게 된 점은 무엇인가요?</span></h3><div class="answer"><span class="amark">답변</span><p>처음에는 로봇을 움직이려면 모터만 잘 제어하면 된다고 생각했습니다. 그런데 실습해 보니 PC에서 명령을 보내고, ESP32가 모터를 움직이고, 센서가 이동 결과를 알려 주는 과정이 서로 연결되어야 했습니다. 특히 명령한 속도와 실제 움직임이 항상 같지는 않다는 점이 새로웠습니다. 그래서 로봇 제어에서는 명령을 보내는 것만큼 센서로 결과를 확인하는 일도 중요하다는 것을 배웠습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>로봇은 모터만 움직이면 되는 줄 알았는데, 여러 프로그램과 센서가 함께 작동해야 한다는 걸 알았습니다. 특히 명령대로 정확히 움직이지 않을 수도 있어서 센서로 결과를 확인하는 것이 중요했습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q28</span><span>이 수업이 자율주행 로봇과 어떤 관련이 있나요?</span></h3><div class="answer"><span class="amark">답변</span><p>자율주행 로봇은 스스로 움직이고, 자신의 이동 상태를 파악하고, 주변 장애물도 알아야 합니다. 이번 수업에서는 키보드 명령으로 모터를 제어하고, Odometry로 이동 상태를 추정하고, LiDAR로 주변 거리를 측정하는 기초 기술을 배웠습니다. 이 기능들은 자율주행의 바탕이 된다고 생각합니다. 아직 로봇이 스스로 경로를 찾아 주행하는 실습까지 하지는 않았지만, 그 전에 필요한 제어와 센서 처리 과정을 직접 경험했습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>자율주행에는 로봇을 움직이는 기술과 위치를 파악하는 기술, 장애물을 알아보는 기술이 필요합니다. 수업에서는 모터 제어, Odometry, LiDAR를 배웠습니다. 스스로 길을 찾는 단계까지는 하지 않았지만 자율주행의 기초를 익혔습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q29</span><span>가장 기억에 남는 ROS2 실습은 무엇인가요?</span></h3><div class="answer"><span class="amark">답변</span><p>저는 키보드로 실제 로봇을 전진, 후진, 회전시켜 본 활동이 가장 기억에 남습니다. PC에서 키를 누르면 속도 명령이 로봇으로 전달되고, 로봇의 바퀴가 움직이는 모습을 바로 확인할 수 있었습니다. 화면의 명령이 실제 기계의 움직임으로 이어진다는 점이 특히 인상적이었습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>키보드로 실제 로봇을 움직인 실습이 가장 기억에 남습니다. PC에서 보낸 명령에 따라 로봇이 움직이는 모습을 직접 볼 수 있어서 재미있었습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q30</span><span>로봇을 움직인 뒤 어떤 센서 정보를 확인했나요?</span></h3><div class="answer"><span class="amark">답변</span><p>로봇을 움직이면서 ESP32에서 보낸 엔코더와 자이로센서 정보를 확인했습니다. 엔코더값은 바퀴가 얼마나 회전했는지를, 자이로센서값은 로봇이 회전하는 움직임을 알아보는 데 사용했습니다. PC에서는 이 값을 처리해 바퀴 상태와 로봇의 이동 정보를 나타내는 토픽으로 확인했습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>로봇을 움직인 뒤 엔코더와 자이로센서값을 확인했습니다. 바퀴가 얼마나 돌았는지, 로봇이 어느 쪽으로 회전했는지 알아보는 데 사용했습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q31</span><span>LiDAR 실습에서는 화면에서 무엇을 볼 수 있었나요?</span></h3><div class="answer"><span class="amark">답변</span><p>LiDAR가 여러 방향으로 측정한 거리값을 /scan 토픽으로 전달하고 RViz2에 표시했습니다. 화면에 거리 정보가 점으로 나타나서 로봇 주변의 벽이나 물체가 어느 방향에 있는지 확인할 수 있었습니다. 숫자로만 보던 거리 데이터를 화면에서 바로 확인할 수 있다는 점이 인상적이었습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>LiDAR가 측정한 거리값을 RViz2에서 점으로 볼 수 있었습니다. 그 점들을 보고 로봇 주변 물체가 어디에 있는지 확인했습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q32</span><span>로봇 모델을 화면에 나타내기 위해 어떤 작업을 했나요?</span></h3><div class="answer"><span class="amark">답변</span><p>URDF를 이용해 로봇의 몸체와 바퀴, LiDAR를 각각 부품으로 표현하고 연결했습니다. 특히 바퀴의 위치와 방향을 수정하고, joint_state_publisher_gui에서 값을 바꿔 보면서 RViz2의 바퀴 움직임을 확인했습니다. 로봇을 화면에 나타내려면 부품의 모양뿐 아니라 연결 위치와 회전 방향도 정확히 정해야 한다는 것을 알게 됐습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>URDF로 로봇 몸체와 바퀴의 모양과 위치를 정했습니다. 바퀴의 위치를 수정하고 RViz2에서 모델과 바퀴 움직임을 확인했습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q33</span><span>RViz2에서는 어떤 정보들을 확인했나요?</span></h3><div class="answer"><span class="amark">답변</span><p>RViz2에서 URDF로 표현한 로봇 모델을 띄우고, TF로 좌표계의 관계를 확인했습니다. JointState로 바퀴의 회전 상태를, Odometry로 로봇의 이동 상태를 살펴봤습니다. LiDAR로 측정한 거리 정보도 LaserScan으로 표시해 봤습니다. 서로 다른 로봇 데이터를 한 화면에서 확인할 수 있다는 것이 RViz2의 장점이라고 느꼈습니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>RViz2에서 로봇 모양과 바퀴 움직임, 이동한 위치, LiDAR 거리 정보를 확인했습니다. 로봇의 여러 정보를 화면에서 함께 볼 수 있었습니다.</p></div></div><div class="question"><h3 class="question-title"><span class="qmark">Q34</span><span>이 수업을 바탕으로 앞으로 어떤 기능을 만들어 보고 싶나요?</span></h3><div class="answer"><span class="amark">답변</span><p>이번에는 키보드로 로봇을 조종하고 LiDAR로 주변 거리를 확인하는 단계까지 실습했습니다. 다음에는 이 두 기능을 연결해서, 로봇 앞에 장애물이 가까워지면 자동으로 멈추는 기능을 만들어 보고 싶습니다. 수업에서 배운 모터 제어와 센서 정보 처리를 실제 안전 기능으로 연결해 보고 싶기 때문입니다.</p></div><div class="answer simple-answer"><span class="amark">쉬운 답변</span><p>앞으로는 LiDAR로 장애물을 감지하면 로봇이 자동으로 멈추도록 만들어 보고 싶습니다. 이번 수업에서 배운 센서와 모터 제어를 연결해 보고 싶습니다.</p></div></div></div></section></div><div class="bottom-actions"><div class="pager"><button class="prev" data-index="5" type="button">← 이전 주제</button><button class="next" data-index="7" disabled="" type="button">다음 주제 →</button></div></div></article></main></div>
+<script>
+(function(){
+ 'use strict';
+ const tabs=Array.from(document.querySelectorAll('.nav-button'));
+ const panels=Array.from(document.querySelectorAll('.lesson'));
+ function changeTab(index, updateHash=true){
+   if(!Number.isInteger(index)||index<0||index>=panels.length)return;
+   tabs.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));b.tabIndex=i===index?0:-1;});
+   panels.forEach((p,i)=>{p.hidden=i!==index;p.classList.remove('answers-hidden');const toggle=p.querySelector('.answer-toggle');toggle.textContent='답변 가리고 연습하기';toggle.setAttribute('aria-pressed','false');toggle.setAttribute('aria-label','답변 모두 가리기');});
+   if(updateHash){history.replaceState(null,'','#'+(index+1));}
+   tabs[index].scrollIntoView({behavior:'smooth',inline:'nearest',block:'nearest'});
+   window.scrollTo({top:0,behavior:'instant'});
+ }
+ tabs.forEach((button,i)=>{
+   button.addEventListener('click',()=>changeTab(i));
+   button.addEventListener('keydown',event=>{
+     let target=null;
+     if(event.key==='ArrowRight')target=(i+1)%tabs.length;
+     if(event.key==='ArrowLeft')target=(i-1+tabs.length)%tabs.length;
+     if(event.key==='Home')target=0;
+     if(event.key==='End')target=tabs.length-1;
+     if(target!==null){event.preventDefault();changeTab(target);tabs[target].focus();}
+   });
+ });
+ document.querySelectorAll('.pager button').forEach(button=>{
+   button.addEventListener('click',()=>changeTab(Number(button.dataset.index)));
+ });
+ document.querySelectorAll('.answer-toggle').forEach(button=>{
+   button.addEventListener('click',()=>{
+     const panel=button.closest('.lesson');
+     const hidden=panel.classList.toggle('answers-hidden');
+     button.textContent=hidden?'답변 모두 보기':'답변 가리고 연습하기';
+     button.setAttribute('aria-pressed',String(hidden));
+     button.setAttribute('aria-label',hidden?'답변 모두 보기':'답변 모두 가리기');
+   });
+ });
+ const hash=location.hash.match(/^#([1-7])$/);changeTab(hash?Number(hash[1])-1:0,false);
+ window.addEventListener('hashchange',()=>{const h=location.hash.match(/^#([1-7])$/);if(h)changeTab(Number(h[1])-1,false);});
+})();
+</script></body></html>
