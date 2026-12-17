@@ -7351,6 +7351,82 @@ function resumeCodeIndicatorText() {
   return "저장코드: 미설정";
 }
 
+// ChatGPT 보고서 가져오기: JSON만 해석하며 외부 코드나 HTML을 실행하지 않는다.
+function parseChatReport(raw) {
+  if (new TextEncoder().encode(raw).length > 180000) throw new Error('보고서가 너무 큽니다. 180KB 이하로 나누어 정리하세요.');
+  const data = JSON.parse(raw.trim());
+  if (!data || data.schema !== 'isaem-report-1') throw new Error('워크북 전용 JSON 형식을 확인하세요.');
+  const keys = ['topic','motivation','question','theory','method','analysis','conclusion','followup','references'];
+  for (const key of keys) if (typeof data[key] !== 'string' || !data[key].trim()) throw new Error('필수 항목 누락: '+key);
+  const refs = data.sources ?? [];
+  if (!Array.isArray(refs) || refs.length > 30) throw new Error('참고자료 형식 또는 개수를 확인하세요.');
+  for (const ref of refs) {
+    if (!ref || typeof ref.title !== 'string' || !ref.title.trim()) throw new Error('참고자료 제목이 필요합니다.');
+    for (const k of ['author','year','url']) if (ref[k] != null && typeof ref[k] !== 'string') throw new Error('참고자료 형식을 확인하세요.');
+    if (ref.url && !/^https?:\/\//i.test(ref.url)) throw new Error('참고자료 주소는 http 또는 https만 허용합니다.');
+  }
+  return data;
+}
+function buildChatReportState(data, previous, student) {
+  const next = defaultState(); // 새 보고서 ID와 별도 저장코드: 기존 클라우드 보고서를 덮어쓰지 않음
+  next.view = 'report';
+  next.fields = {...student};
+  const map = {topic:'draft-topic',motivation:'final01',question:'final02',theory:'final03',method:'final04',conclusion:'final06',followup:'final07',references:'final08'};
+  for (const [key, field] of Object.entries(map)) next.fields[field] = data[key];
+  next.analysisManualOutline = ['분석 결과 및 해석'];
+  next.fields['analysis-title-0'] = '분석 결과 및 해석';
+  next.fields['analysis-content-0'] = data.analysis;
+  next.referenceCount = Math.max(1,(data.sources ?? []).length);
+  (data.sources ?? []).forEach((ref,i) => {
+    for (const key of ['title','author','year','url']) {
+      const value = ref[key] ?? '';
+      next.fields[`ref${i+1}-${key}`] = value;
+      // 기존 관리자 페이지의 참고자료 필드명도 함께 유지한다.
+      next.fields[`reference-${i+1}-${key}`] = value;
+    }
+  });
+  return next;
+}
+function openChatReportImport() {
+  if (ADMIN_PREVIEW_MODE || document.querySelector('#chat-report-import')) return;
+  const dialog = document.createElement('dialog');
+  dialog.id = 'chat-report-import';
+  dialog.style.cssText = 'width:min(640px,92vw);max-height:90vh;overflow:auto;border:1px solid #bbb;border-radius:12px;padding:20px;';
+  dialog.innerHTML = `<h3>ChatGPT 보고서 가져오기</h3><p>ChatGPT에서 제공한 워크북 전용 JSON을 복사하여 붙여넣으세요. 새 보고서로 저장합니다.</p><div id="chat-import-student"></div><textarea aria-label="보고서 JSON" rows="12" style="width:100%;box-sizing:border-box" placeholder="보고서 JSON 붙여넣기"></textarea><p role="status" style="white-space:pre-wrap"></p><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="secondary-button" data-cancel>취소</button><button type="button" class="primary-button" data-import>가져오기 및 저장</button></div>`;
+  const studentBox = dialog.querySelector('#chat-import-student');
+  for (const [key,label] of [['grade','학년'],['class','반'],['number','번호'],['name','이름']]) {
+    const wrap = document.createElement('label'); wrap.style.cssText='display:inline-block;margin:0 8px 8px 0';
+    wrap.textContent=label+' '; const input=document.createElement('input'); input.dataset.student=key; input.value=state.fields['student-'+key]??''; input.style.width='90px'; wrap.append(input); studentBox.append(wrap);
+  }
+  document.body.append(dialog);
+  dialog.addEventListener('close',()=>dialog.remove());
+  dialog.querySelector('[data-cancel]').onclick=()=>dialog.close();
+  dialog.querySelector('[data-import]').onclick=async()=>{
+    const status=dialog.querySelector('[role=status]'); const button=dialog.querySelector('[data-import]');
+    try {
+      const data=parseChatReport(dialog.querySelector('textarea').value);
+      const student={}; for(const input of studentBox.querySelectorAll('input')) { if(!input.value.trim()) throw new Error('학생 정보를 모두 입력하세요.'); student['student-'+input.dataset.student]=input.value.trim(); }
+      if (cloudSaveInFlight || resumeCodeBusy) throw new Error('기존 저장이 진행 중입니다. 잠시 후 다시 시도하세요.');
+      if (hasMeaningfulDraft() && !window.confirm('현재 보고서를 먼저 Firebase에 저장한 후 새 보고서로 가져올까요? 기존 저장코드는 새 보고서에 연결되지 않습니다.')) return;
+      button.disabled=true;
+      window.clearTimeout(saveTimer); window.clearTimeout(cloudSaveTimer);
+      if (hasMeaningfulDraft()) {
+        if (!await saveToFirebaseCloud(true)) throw new Error('기존 보고서 저장 실패: 기존 내용을 유지했습니다.');
+        if (state.resumeCodeHash && !await updateLinkedResumeCode({silent:true})) throw new Error('기존 저장코드 업데이트 실패: 기존 내용을 유지했습니다.');
+      }
+      window.clearTimeout(cloudSaveTimer); cloudSaveQueued=false;
+      state=buildChatReportState(data,state,student); resumeVisible=false;
+      pythonLabResults=Object.create(null); pythonLabOpenIndex=null;
+      const localOK=saveNow(true); window.clearTimeout(cloudSaveTimer); cloudSaveQueued=false;
+      render('#report-topic');
+      const cloudOK=await saveToFirebaseCloud(true);
+      dialog.close();
+      showToast(cloudOK ? '보고서 가져오기 및 Firebase 저장 완료. 다른 기기에서 이어쓰려면 저장코드를 설정하세요.' : (localOK ? '가져오기 완료. 기기에 저장했으나 Firebase 저장 실패: 다시 저장하세요.' : '가져오기 완료. 저장 실패: 페이지를 닫지 말고 다시 저장하세요.'));
+    } catch(error) {status.textContent=error.message; button.disabled=false;}
+  };
+  dialog.showModal();
+}
+
 function headerHTML() {
   return `
     <header class="topbar">
@@ -7382,6 +7458,7 @@ function headerHTML() {
       <div class="save-cluster">
         <span class="save-status" id="save-status">${saveStatusText()}</span>
         <span class="resume-code-indicator" id="resume-code-indicator" title="현재 연결된 저장코드">${escapeHTML(resumeCodeIndicatorText())}</span>
+        ${ADMIN_PREVIEW_MODE ? "" : `<button type="button" class="plain-action" data-chat-import>ChatGPT 보고서 가져오기</button>`}
         <button type="button" class="plain-action" data-save-code>저장</button>
         <button type="button" class="plain-action" data-open-code>열기</button>
         <button type="button" class="plain-action" data-reset>새로 시작</button>
@@ -12857,6 +12934,7 @@ if (!normalizedInitialResumeCode && !ADMIN_DIRECT_REPORT_MODE) {
   resumeVisible = false;
 }
 
+document.addEventListener("click", (event) => { if (event.target.closest?.("[data-chat-import]")) openChatReportImport(); });
 render();
 if (ADMIN_DIRECT_REPORT_MODE) {
   void loadAdminReportDirect(INITIAL_ADMIN_UID, INITIAL_ADMIN_REPORT_ID);
